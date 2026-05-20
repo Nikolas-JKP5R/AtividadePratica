@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cgvfe4m7357gp"]
+
+[ext_resource type="PackedScene" uid="uid://cq18gcnyucgq3" path="res://Scenes/Inimigo.tscn" id="1_hkjmy"]
+[ext_resource type="PackedScene" uid="uid://c5g52ru7mln33" path="res://Scenes/Player.tscn" id="2_641c7"]
+[ext_resource type="PackedScene" uid="uid://oj5de3dcs7d6" path="res://Scenes/Projectile.tscn" id="3_vdu3c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7wrt"]
+size = Vector2(428, 20)
+
+[node name="Node2D" type="Node2D" unique_id=221857525]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2113564565]
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1881239380]
+position = Vector2(215, 635)
+shape = SubResource("RectangleShape2D_w7wrt")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="RigidBody2D" unique_id=1315228859]
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/RigidBody2D" unique_id=239488372]
+position = Vector2(697, 588)
+shape = SubResource("RectangleShape2D_w7wrt")
+
+[node name="Inimigo" parent="." unique_id=2135223730 groups=["enemy"] instance=ExtResource("1_hkjmy")]
+position = Vector2(50, 217)
+
+[node name="Player" parent="." unique_id=310911852 instance=ExtResource("2_641c7")]
+position = Vector2(-514, 299)
+
+[node name="Node2D2" parent="." unique_id=477137384 instance=ExtResource("3_vdu3c")]
+position = Vector2(63, 105)

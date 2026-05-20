@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c5g52ru7mln33"]
+
+[ext_resource type="Script" uid="uid://cpuuhdudmjmj6" path="res://Scripts/Player.gd" id="1_rpqav"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kyqiw"]
+height = 58.0
+
+[node name="Node2D" type="Node2D" unique_id=310911852]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=897136648 groups=["player"]]
+script = ExtResource("1_rpqav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=657227859]
+position = Vector2(530, 290)
+shape = SubResource("CapsuleShape2D_kyqiw")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=277330848]
+position = Vector2(530, 285)

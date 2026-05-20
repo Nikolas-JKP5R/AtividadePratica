@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cgvfe4m7357gp"]
+
+[ext_resource type="PackedScene" uid="uid://c5g52ru7mln33" path="res://Scenes/Player.tscn" id="2_641c7"]
+[ext_resource type="PackedScene" uid="uid://b13cl0okg2s51" path="res://Scenes/Enemy.tscn" id="3_dtjil"]
+[ext_resource type="PackedScene" uid="uid://oj5de3dcs7d6" path="res://Scenes/Projectile.tscn" id="3_vdu3c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7wrt"]
+size = Vector2(1074.5, 23)
+
+[node name="Node2D" type="Node2D" unique_id=221857525]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2113564565]
+gravity_scale = 0.0
+
+[node name="Chao2" type="CollisionShape2D" parent="RigidBody2D" unique_id=1881239380]
+position = Vector2(-152, 43)
+rotation = -1.5678405
+shape = SubResource("RectangleShape2D_w7wrt")
+
+[node name="Player" parent="." unique_id=310911852 groups=["player"] instance=ExtResource("2_641c7")]
+position = Vector2(-656, 256)
+
+[node name="Area2D" parent="." unique_id=591567234 instance=ExtResource("3_vdu3c")]
+position = Vector2(169, -209)
+
+[node name="CharacterBody2D" parent="." unique_id=705020251 instance=ExtResource("3_dtjil")]
+position = Vector2(98, 217)
+
+[node name="RigidBody2D2" type="RigidBody2D" parent="." unique_id=1315228859]
+gravity_scale = 0.0
+can_sleep = false
+freeze = true
+
+[node name="Chao1" type="CollisionShape2D" parent="RigidBody2D2" unique_id=239488372]
+position = Vector2(382.5, 588)
+shape = SubResource("RectangleShape2D_w7wrt")
+
+[node name="RigidBody2D3" type="RigidBody2D" parent="." unique_id=1630232525]
+gravity_scale = 0.0
+
+[node name="Parede" type="CollisionShape2D" parent="RigidBody2D3" unique_id=798861805]
+position = Vector2(904.99994, 44)
+rotation = 1.579612
+shape = SubResource("RectangleShape2D_w7wrt")

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b13cl0okg2s51"]
+
+[ext_resource type="Script" uid="uid://cixe3amjvr2rg" path="res://Scripts/Enemy.gd" id="1_m1htj"]
+[ext_resource type="Script" uid="uid://dacpom0nr73hh" path="res://Scripts/StateMachine.gd" id="2_wovta"]
+[ext_resource type="Script" uid="uid://ckos4f8m6u24j" path="res://Scripts/EnemyPatrol.gd" id="3_xeo28"]
+[ext_resource type="Script" uid="uid://c750gwsy6cj57" path="res://Scripts/Enemy_Attack.gd" id="4_kpr8r"]
+[ext_resource type="Script" uid="uid://b6a2tjurdaoi0" path="res://Scripts/EnemyChase.gd" id="5_1exfc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e0rb0"]
+height = 62.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=705020251]
+script = ExtResource("1_m1htj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2147039947]
+position = Vector2(541, 329)
+shape = SubResource("CapsuleShape2D_e0rb0")
+
+[node name="WallCheck" type="RayCast2D" parent="." unique_id=546063011]
+position = Vector2(548, 329)
+target_position = Vector2(46, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=209614825]
+
+[node name="StateMachine2" type="Node" parent="." unique_id=1588580562 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_wovta")
+initial_state = NodePath("EnemyPatrol")
+metadata/_custom_type_script = "uid://dacpom0nr73hh"
+
+[node name="EnemyPatrol" type="Node" parent="StateMachine2" unique_id=686564375]
+script = ExtResource("3_xeo28")
+metadata/_custom_type_script = "uid://caetshjp1p28n"
+
+[node name="EnemyAttack" type="Node" parent="StateMachine2" unique_id=1350058572]
+script = ExtResource("4_kpr8r")
+metadata/_custom_type_script = "uid://caetshjp1p28n"
+
+[node name="EnemyChase" type="Node" parent="StateMachine2" unique_id=480610766]
+script = ExtResource("5_1exfc")
+metadata/_custom_type_script = "uid://caetshjp1p28n"
+
+[node name="Timer2" type="Timer" parent="." unique_id=1093158308]
